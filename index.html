@@ -1,0 +1,1715 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>경기도 중학교 내신 계산기</title>
+  <meta name="description" content="경기도교육청 2027·2026학년도 고입 내신 반영지침 기준. 원점수만 넣으면 성취도가 자동 선택되고, 체육·예술·출결·봉사·학교활동까지 합쳐 200점 만점 내신 총점을 바로 계산해요. 입력한 값은 내 기기에만 저장돼요.">
+  <meta name="theme-color" content="#3182F6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#101215" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="경기도 중학교 내신 계산기">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="경기도 중학교 내신 계산기">
+  <meta property="og:description" content="원점수만 넣으면 200점 만점 내신 총점을 바로 계산. 2027학년도 신규 지침과 2026학년도 지침을 버튼 하나로 비교해요.">
+  <meta property="og:url" content="https://ti-ger377.github.io/gg-naesin-calc/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="경기도 중학교 내신 계산기">
+  <meta name="twitter:description" content="원점수만 넣으면 200점 만점 내신 총점을 바로 계산. 2027·2026학년도 지침 비교.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%233182F6'/%3E%3Crect x='16' y='12' width='32' height='12' rx='4' fill='%23fff'/%3E%3Ccircle cx='22' cy='36' r='4' fill='%23fff'/%3E%3Ccircle cx='32' cy='36' r='4' fill='%23fff'/%3E%3Ccircle cx='42' cy='36' r='4' fill='%23fff'/%3E%3Ccircle cx='22' cy='48' r='4' fill='%23fff'/%3E%3Ccircle cx='32' cy='48' r='4' fill='%23fff'/%3E%3Ccircle cx='42' cy='48' r='4' fill='%23fff'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --bg: #F2F4F6;
+      --surface: #FFFFFF;
+      --surface-sub: #F7F8FA;
+      --field: #F2F4F6;
+      --field-on: #E8EBEE;
+      --ink: #191F28;
+      --ink-2: #4E5968;
+      --ink-3: #8B95A1;
+      --line: #ECEEF0;
+      --accent: #3182F6;
+      --accent-soft: #EBF3FE;
+      --on-accent: #FFFFFF;
+      --ok: #0F9D58;
+      --ok-soft: #E6F4EC;
+      --warn: #D97706;
+      --warn-soft: #FEF3C7;
+      --bad: #E11D48;
+      --bad-soft: #FFE4E6;
+      --card-shadow: 0 2px 10px rgba(25, 31, 40, 0.04);
+      --sheet-shadow: 0 10px 30px rgba(25, 31, 40, 0.14);
+      --r-card: 22px;
+      --r-in: 12px;
+      --r-pill: 999px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #101215;
+        --surface: #1A1D22;
+        --surface-sub: #22262C;
+        --field: #252931;
+        --field-on: #2E333D;
+        --ink: #F2F4F6;
+        --ink-2: #B0B8C1;
+        --ink-3: #6E7681;
+        --line: #282C34;
+        --accent: #4593FC;
+        --accent-soft: rgba(69, 147, 252, 0.16);
+        --on-accent: #FFFFFF;
+        --ok: #34D399;
+        --ok-soft: rgba(52, 211, 153, 0.14);
+        --warn: #FBBF24;
+        --warn-soft: rgba(251, 191, 36, 0.14);
+        --bad: #FB7185;
+        --bad-soft: rgba(251, 113, 133, 0.14);
+        --card-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
+        --sheet-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.015em;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    button, input {
+      font: inherit;
+      color: inherit;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+
+    button {
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform 110ms cubic-bezier(0.2, 0, 0, 1), background-color 140ms ease, color 140ms ease, opacity 140ms ease;
+    }
+    button:active { transform: scale(0.96); }
+
+    .glyph {
+      width: 18px;
+      height: 18px;
+      flex: 0 0 auto;
+      display: block;
+    }
+
+    .app {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px 16px calc(34px + env(safe-area-inset-bottom));
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 820px) {
+      .app {
+        padding: 28px 24px calc(44px + env(safe-area-inset-bottom));
+        grid-template-columns: 336px minmax(0, 1fr);
+        align-items: start;
+        gap: 18px;
+      }
+      .side {
+        position: sticky;
+        top: 24px;
+      }
+    }
+
+    /* Clean Toss-style Summary Card */
+    .hero {
+      background: var(--surface);
+      border-radius: var(--r-card);
+      box-shadow: var(--card-shadow);
+      padding: 20px 20px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .hero-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .hero-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .seg {
+      display: inline-flex;
+      background: var(--field);
+      padding: 3px;
+      border-radius: var(--r-pill);
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .seg-btn {
+      min-height: 30px;
+      padding: 0 11px;
+      border-radius: var(--r-pill);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-2);
+    }
+
+    .seg-btn.on {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    }
+
+    .hero-main {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .score-num {
+      font-size: 42px;
+      font-weight: 800;
+      line-height: 1.04;
+      letter-spacing: -0.035em;
+      color: var(--ink);
+    }
+
+    .score-denom {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ink-3);
+      margin-left: 4px;
+    }
+
+    .score-meta {
+      margin: 6px 0 0;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-2);
+    }
+
+    .ring-wrap {
+      width: 68px;
+      height: 68px;
+      flex-shrink: 0;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ring-svg {
+      width: 68px;
+      height: 68px;
+      transform: rotate(-90deg);
+    }
+
+    .ring-bg {
+      fill: none;
+      stroke: var(--field);
+      stroke-width: 7;
+    }
+
+    .ring-fg {
+      fill: none;
+      stroke: var(--accent);
+      stroke-width: 7;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 280ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .ring-pct {
+      position: absolute;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+    }
+
+    .stat-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+
+    .stat-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .stat-k {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--ink-3);
+    }
+
+    .stat-v {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+    }
+
+    .stat-m {
+      font-size: 11px;
+      color: var(--ink-3);
+    }
+
+    /* Main column */
+    .main {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      background: var(--surface);
+      padding: 4px;
+      border-radius: 16px;
+      box-shadow: var(--card-shadow);
+      gap: 4px;
+    }
+
+    .tab-btn {
+      min-height: 44px;
+      border-radius: 12px;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--ink-2);
+    }
+
+    .tab-btn.on {
+      background: var(--ink);
+      color: var(--surface);
+    }
+
+    .panel {
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .panel.on {
+      display: flex;
+      animation: rise 180ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--surface);
+      border-radius: var(--r-card);
+      box-shadow: var(--card-shadow);
+      padding: 18px 18px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .card-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+    }
+
+    .card-right {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .card-right span {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--ink-3);
+    }
+
+    .note {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--ink-2);
+    }
+
+    /* Semester strip */
+    .sem-strip {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      min-width: 0;
+    }
+    .sem-strip::-webkit-scrollbar { display: none; }
+
+    .sem-btn {
+      flex: 1 0 auto;
+      min-height: 50px;
+      min-width: 66px;
+      padding: 7px 12px;
+      border-radius: 14px;
+      background: var(--field);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+    }
+
+    .sem-btn strong {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .sem-btn span {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--ink-2);
+    }
+
+    .sem-btn.on {
+      background: var(--accent);
+    }
+
+    .sem-btn.on strong,
+    .sem-btn.on span {
+      color: #FFFFFF;
+    }
+
+    .sem-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 14px;
+      border-radius: var(--r-in);
+      background: var(--surface-sub);
+      font-size: 13.5px;
+    }
+
+    .sem-bar strong {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .sem-bar-sub {
+      font-size: 12.5px;
+      color: var(--ink-3);
+      font-weight: 500;
+    }
+
+    /* Subject rows */
+    .subj-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .subj-row {
+      display: grid;
+      grid-template-columns: minmax(66px, 1fr) 68px auto;
+      align-items: center;
+      gap: 8px;
+      min-height: 56px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .subj-row:last-child {
+      border-bottom: 0;
+    }
+
+    .subj-name-wrap {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .subj-name {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .del-btn {
+      width: 28px;
+      height: 36px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink-3);
+      flex-shrink: 0;
+      opacity: 0.7;
+    }
+    .del-btn:active { opacity: 1; color: var(--bad); background: var(--bad-soft); }
+
+    .score-in {
+      width: 68px;
+      height: 42px;
+      padding: 0 8px;
+      border-radius: 11px;
+      background: var(--field);
+      text-align: center;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+      transition: box-shadow 140ms ease, background-color 140ms ease;
+    }
+    .score-in::placeholder {
+      color: var(--ink-3);
+      font-weight: 500;
+      font-size: 13px;
+    }
+    .score-in:focus {
+      background: var(--surface);
+      box-shadow: 0 0 0 2px var(--accent);
+    }
+
+    .grades {
+      display: grid;
+      grid-template-columns: repeat(5, 32px);
+      gap: 3px;
+    }
+
+    .g-btn {
+      height: 38px;
+      border-radius: 9px;
+      background: var(--field);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink-2);
+    }
+
+    .g-btn.on {
+      background: var(--ink);
+      color: var(--surface);
+    }
+
+    @media (max-width: 390px) {
+      .card { padding: 16px 14px 14px; }
+      .subj-row {
+        grid-template-columns: minmax(56px, 1fr) 58px auto;
+        gap: 6px;
+      }
+      .score-in { width: 58px; font-size: 14px; }
+      .grades { grid-template-columns: repeat(5, 29px); gap: 2px; }
+      .g-btn { height: 36px; font-size: 12px; }
+    }
+
+    .add-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .add-input {
+      flex: 1;
+      min-width: 0;
+      height: 44px;
+      padding: 0 14px;
+      border-radius: var(--r-in);
+      background: var(--field);
+      font-size: 14px;
+    }
+    .add-input::placeholder { color: var(--ink-3); }
+    .add-input:focus {
+      background: var(--surface);
+      box-shadow: 0 0 0 2px var(--accent);
+    }
+
+    .btn-sub {
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: var(--r-in);
+      background: var(--field);
+      color: var(--ink);
+      font-size: 13.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+    .btn-sub:active { background: var(--field-on); }
+
+    .btn-primary {
+      min-height: 48px;
+      padding: 0 16px;
+      border-radius: 14px;
+      background: var(--accent);
+      color: var(--on-accent);
+      font-size: 14.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .btn-danger {
+      min-height: 46px;
+      padding: 0 16px;
+      border-radius: 14px;
+      background: var(--bad-soft);
+      color: var(--bad);
+      font-size: 14px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .quick-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .quick-row .btn-sub {
+      min-height: 38px;
+      font-size: 12.5px;
+      padding: 0 12px;
+      border-radius: var(--r-pill);
+    }
+
+    /* Steppers */
+    .step-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .step-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 58px;
+      border-bottom: 1px solid var(--line);
+    }
+    .step-row:last-child { border-bottom: 0; }
+
+    .step-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .step-label {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .step-sub {
+      font-size: 12.5px;
+      color: var(--ink-3);
+    }
+
+    .stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--field);
+      border-radius: 12px;
+      padding: 3px;
+      flex-shrink: 0;
+    }
+
+    .step-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
+      background: var(--surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--ink);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+    }
+
+    .step-val {
+      min-width: 44px;
+      text-align: center;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    /* Slider */
+    .slider-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      height: 30px;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 6px;
+      border-radius: var(--r-pill);
+      background: var(--field);
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 24px;
+      height: 24px;
+      margin-top: -9px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 2px 6px rgba(49, 130, 246, 0.35);
+    }
+
+    .range-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: var(--ink-3);
+    }
+
+    .pill-status {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 11px;
+      border-radius: var(--r-pill);
+      font-size: 12.5px;
+      font-weight: 600;
+      width: fit-content;
+    }
+    .pill-status.ok { background: var(--ok-soft); color: var(--ok); }
+    .pill-status.warn { background: var(--warn-soft); color: var(--warn); }
+
+    /* Summary */
+    .sum-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .sum-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 44px;
+      font-size: 14.5px;
+      border-bottom: 1px solid var(--line);
+    }
+    .sum-row:last-child { border-bottom: 0; }
+
+    .sum-row.total {
+      margin-top: 10px;
+      padding: 14px;
+      background: var(--accent-soft);
+      border-radius: 14px;
+      border-bottom: 0;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .sum-row.total .sum-score {
+      color: var(--accent);
+    }
+
+    .sum-name {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sum-tag {
+      font-size: 12px;
+      color: var(--ink-3);
+    }
+
+    .sum-score {
+      font-weight: 700;
+      text-align: right;
+    }
+
+    .sum-score span {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-3);
+    }
+
+    .action-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 8px;
+    }
+    .action-grid .btn-sub {
+      min-height: 48px;
+      border-radius: 14px;
+      font-size: 14.5px;
+    }
+
+    .confirm-box {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      padding: 14px;
+      border-radius: 14px;
+      background: var(--bad-soft);
+    }
+    .confirm-box.on { display: flex; }
+    .confirm-box p {
+      margin: 0;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--bad);
+    }
+    .confirm-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .confirm-actions .btn-sub {
+      background: var(--surface);
+      border-radius: 14px;
+      min-height: 46px;
+    }
+
+    .details-btn {
+      width: 100%;
+      min-height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .details-body {
+      display: none;
+      padding-top: 2px;
+    }
+    .details-body.on { display: block; }
+
+    .tie-list {
+      margin: 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 13.5px;
+      color: var(--ink-2);
+      line-height: 1.5;
+    }
+
+    .footnote {
+      margin: 0;
+      padding: 0 4px;
+      font-size: 12px;
+      line-height: 1.55;
+      color: var(--ink-3);
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(24px + env(safe-area-inset-bottom));
+      transform: translateX(-50%) translateY(16px);
+      background: var(--ink);
+      color: var(--surface);
+      padding: 11px 18px;
+      border-radius: var(--r-pill);
+      font-size: 13.5px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 180ms ease, transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: var(--sheet-shadow);
+      z-index: 30;
+      white-space: nowrap;
+    }
+    .toast.on {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+    <defs>
+      <symbol id="glyph-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="glyph-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M8 8l4-4 4 4M5 12v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></symbol>
+      <symbol id="glyph-rotate-ccw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8M3 3v5h5"/></symbol>
+      <symbol id="glyph-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></symbol>
+      <symbol id="glyph-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></symbol>
+    </defs>
+  </svg>
+  <div class="app">
+    <aside class="side">
+      <section class="hero" aria-label="내신 총점">
+        <div class="hero-head">
+          <h1 class="hero-title">경기 중학교 내신</h1>
+          <div class="seg" role="tablist" aria-label="적용 지침">
+            <button type="button" class="seg-btn" data-rule="2027" role="tab">2027~</button>
+            <button type="button" class="seg-btn" data-rule="2026" role="tab">2026</button>
+          </div>
+        </div>
+
+        <div class="hero-main">
+          <div>
+            <div>
+              <span class="score-num" id="totalScore">0.000</span><span class="score-denom">/ 200</span>
+            </div>
+            <p class="score-meta" id="heroSub">성적 미입력</p>
+          </div>
+          <div class="ring-wrap" aria-hidden="true">
+            <svg class="ring-svg" viewBox="0 0 68 68">
+              <circle class="ring-bg" cx="34" cy="34" r="27"></circle>
+              <circle class="ring-fg" id="ringFg" cx="34" cy="34" r="27" stroke-dasharray="169.646" stroke-dashoffset="169.646"></circle>
+            </svg>
+            <span class="ring-pct" id="ringPct">0%</span>
+          </div>
+        </div>
+
+        <div class="stat-strip">
+          <div class="stat-cell">
+            <span class="stat-k">교과</span>
+            <span class="stat-v" id="hbAcad">0.0</span>
+            <span class="stat-m">/150</span>
+          </div>
+          <div class="stat-cell">
+            <span class="stat-k">출결</span>
+            <span class="stat-v" id="hbAtt">20.0</span>
+            <span class="stat-m">/20</span>
+          </div>
+          <div class="stat-cell">
+            <span class="stat-k">봉사</span>
+            <span class="stat-v" id="hbVol">20</span>
+            <span class="stat-m">/20</span>
+          </div>
+          <div class="stat-cell">
+            <span class="stat-k">학교활동</span>
+            <span class="stat-v" id="hbAct">8.0</span>
+            <span class="stat-m">/10</span>
+          </div>
+        </div>
+      </section>
+    </aside>
+
+    <main class="main">
+      <nav class="tabs" role="tablist" aria-label="메뉴">
+        <button type="button" class="tab-btn on" data-tab="grades" role="tab" aria-selected="true">성적</button>
+        <button type="button" class="tab-btn" data-tab="nonacad" role="tab" aria-selected="false">비교과</button>
+        <button type="button" class="tab-btn" data-tab="summary" role="tab" aria-selected="false">요약</button>
+      </nav>
+
+      <!-- 성적 탭 -->
+      <section class="panel on" id="panel-grades">
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">일반교과</h2>
+            <div class="card-right" id="genTotalStat">0.000 <span>/ 120</span></div>
+          </div>
+          <div class="sem-strip" id="semStrip"></div>
+          <div class="sem-bar">
+            <div>
+              <strong id="semScoreVal">-</strong>
+              <span class="sem-bar-sub" id="semScoreMax">/ 24점</span>
+            </div>
+            <span class="sem-bar-sub" id="semCountInfo">0과목</span>
+          </div>
+          <div class="subj-list" id="subjList"></div>
+          <div class="add-row">
+            <input type="text" class="add-input" id="newSubjInput" placeholder="과목 추가 (한문, 중국어 등)" maxlength="14">
+            <button type="button" class="btn-sub" id="addSubjBtn">
+              <svg class="glyph" aria-hidden="true"><use href="#glyph-plus"></use></svg>
+              추가
+            </button>
+          </div>
+          <div class="quick-row">
+            <button type="button" class="btn-sub" id="fill90Btn">빈 칸 90점/A</button>
+            <button type="button" class="btn-sub" id="copyPrevSemBtn">이전 학기 복사</button>
+          </div>
+          <p class="note">원점수만 입력하면 성취도가 자동 선택돼요. 학교 기준과 다르면 A~E를 눌러 바꾸세요.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">체육·예술</h2>
+            <div class="card-right" id="peTotalStat">30.000 <span>/ 30</span></div>
+          </div>
+          <p class="note">체육·음악·미술 전 학기 성취도 개수만 눌러 주세요.</p>
+          <div class="step-list" id="peSteppers"></div>
+        </div>
+      </section>
+
+      <!-- 비교과 탭 -->
+      <section class="panel" id="panel-nonacad">
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">출결</h2>
+            <div class="card-right" id="attStat">20.0 <span>/ 20</span></div>
+          </div>
+          <p class="note">미인정 결석만 입력해요. 미인정 지각·조퇴·결과 3회 = 결석 1일</p>
+          <div class="step-list" id="attSteppers"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">봉사활동</h2>
+            <div class="card-right" id="volStat">20 <span>/ 20</span></div>
+          </div>
+          <div class="step-row">
+            <div class="step-info">
+              <div class="step-label">3년 합산 시간</div>
+              <div class="step-sub">3학년 10월 말까지</div>
+            </div>
+            <div class="stepper">
+              <button type="button" class="step-btn" data-vol="-1" aria-label="1시간 빼기">−</button>
+              <span class="step-val" id="volVal">15시간</span>
+              <button type="button" class="step-btn" data-vol="1" aria-label="1시간 더하기">+</button>
+            </div>
+          </div>
+          <div class="slider-wrap">
+            <input type="range" id="volSlider" min="0" max="20" step="1" value="15" aria-label="봉사시간">
+            <div class="range-labels"><span>0시간</span><span>7시간(12점)</span><span>15시간+(20점)</span></div>
+          </div>
+          <div class="pill-status ok" id="volBadge">15시간 이상 만점</div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">학교활동</h2>
+            <div class="card-right" id="actStat">8.0 <span>/ 10</span></div>
+          </div>
+          <p class="note">기본 8점에 수상·임원 가점 최대 2점까지 합산돼요.</p>
+          <div class="step-list" id="actSteppers"></div>
+        </div>
+      </section>
+
+      <!-- 요약 탭 -->
+      <section class="panel" id="panel-summary">
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">영역별 점수</h2>
+            <div class="card-right" id="sumRuleLabel">2027학년도~</div>
+          </div>
+          <div class="sum-list" id="sumList"></div>
+          <div class="action-grid">
+            <button type="button" class="btn-primary" id="copySumBtn">
+              <svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg>
+              결과 텍스트 보기
+            </button>
+            <button type="button" class="btn-sub" id="resetAskBtn">
+              <svg class="glyph" aria-hidden="true"><use href="#glyph-rotate-ccw"></use></svg>
+              초기화
+            </button>
+          </div>
+          <div id="shareBox" style="display:none;flex-direction:column;gap:8px;padding:12px;border-radius:14px;background:var(--surface-sub);">
+            <textarea id="shareText" readonly rows="8" style="width:100%;border:0;outline:0;background:transparent;color:var(--ink);font:inherit;font-size:13px;line-height:1.5;resize:none;user-select:text;-webkit-user-select:text;"></textarea>
+            <span class="step-sub">위 내용을 길게 눌러 복사하세요.</span>
+          </div>
+          <div class="confirm-box" id="resetConfirm">
+            <p>입력한 성적과 비교과를 모두 지울까요?</p>
+            <div class="confirm-actions">
+              <button type="button" class="btn-sub" id="resetCancelBtn">취소</button>
+              <button type="button" class="btn-danger" id="resetYesBtn">지우기</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <button type="button" class="details-btn" id="tieToggleBtn" aria-expanded="false">
+            <span>동점자 처리 기준</span>
+            <svg class="glyph" id="tieChevron" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg>
+          </button>
+          <div class="details-body" id="tieBody">
+            <ol class="tie-list" id="tieList"></ol>
+          </div>
+        </div>
+
+        <p class="footnote">경기도교육청 「2027학년도 고등학교 입학 내신성적 반영지침」 기준. 특성화고는 3학년 2학기 1차 정기시험까지 반영하며, 최종 공식 점수는 고입포털(SATP)에서 확인하세요.</p>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const DEFAULT_SUBJECTS = ['국어', '도덕', '사회', '역사', '수학', '과학', '기술·가정', '영어', '정보'];
+      const ALL_SEMS = ['1-2', '2-1', '2-2', '3-1', '3-2'];
+      const GRADES = ['A', 'B', 'C', 'D', 'E'];
+      const GRADE_PT = { A: 5, B: 4, C: 3, D: 2, E: 1 };
+      const RING_C = 2 * Math.PI * 27;
+
+      const RULES = {
+        '2027': {
+          label: '2027학년도~',
+          sems: {
+            '1-2': { name: '1-2', max: 12, base: 4, gMul: 0.8, sMul: 0.04 },
+            '2-1': { name: '2-1', max: 24, base: 8, gMul: 1.6, sMul: 0.08 },
+            '2-2': { name: '2-2', max: 24, base: 8, gMul: 1.6, sMul: 0.08 },
+            '3-1': { name: '3-1', max: 30, base: 10, gMul: 2.0, sMul: 0.1 },
+            '3-2': { name: '3-2', max: 30, base: 10, gMul: 2.0, sMul: 0.1 }
+          },
+          tie: [
+            '교과활동 총점(150점) 높은 순',
+            '일반교과 총점(120점) 높은 순',
+            '3학년 2학기 일반교과(30점) 높은 순',
+            '3학년 1학기 일반교과(30점) 높은 순',
+            '2학년 2학기 일반교과(24점) 높은 순',
+            '2학년 1학기 일반교과(24점) 높은 순',
+            '1학년 2학기 일반교과(12점) 높은 순'
+          ]
+        },
+        '2026': {
+          label: '2026학년도',
+          sems: {
+            '2-1': { name: '2-1', max: 30, base: 10, gMul: 2.0, sMul: 0.1 },
+            '2-2': { name: '2-2', max: 30, base: 10, gMul: 2.0, sMul: 0.1 },
+            '3-1': { name: '3-1', max: 30, base: 10, gMul: 2.0, sMul: 0.1 },
+            '3-2': { name: '3-2', max: 30, base: 10, gMul: 2.0, sMul: 0.1 }
+          },
+          tie: [
+            '교과활동 총점(150점) 높은 순',
+            '일반교과 총점(120점) 높은 순',
+            '3학년 2학기 일반교과(30점) 높은 순',
+            '3학년 1학기 일반교과(30점) 높은 순',
+            '2학년 2학기 일반교과(30점) 높은 순',
+            '2학년 1학기 일반교과(30점) 높은 순'
+          ]
+        }
+      };
+
+      const ATT_RATIO = [1.0, 0.9, 0.8, 0.7, 0.6, 0.5, 0.4];
+      const ATT_MAX = { g1: 6, g2: 7, g3: 7 };
+
+      const round3 = (n) => Math.round((n + Number.EPSILON) * 1000) / 1000;
+      const fmt3 = (n) => round3(n).toFixed(3);
+      const clamp = (n, min, max) => Math.max(min, Math.min(max, n));
+
+      const lsGet = (k, fb) => {
+        try {
+          const v = localStorage.getItem('ggn:' + k);
+          return v === null ? fb : v;
+        } catch (e) { return fb; }
+      };
+      const lsSet = (k, v) => {
+        try { localStorage.setItem('ggn:' + k, String(v)); } catch (e) {}
+      };
+      const lsDel = (k) => {
+        try { localStorage.removeItem('ggn:' + k); } catch (e) {}
+      };
+
+      const getRule = () => (RULES[lsGet('rule', '2027')] ? lsGet('rule', '2027') : '2027');
+      const getSemList = (rule) => Object.keys(RULES[rule].sems);
+
+      function getActiveSem() {
+        const sems = getSemList(getRule());
+        let s = '';
+        try { s = sessionStorage.getItem('ggn:sem') || ''; } catch (e) {}
+        if (!sems.includes(s)) s = sems.includes('2-1') ? '2-1' : sems[0];
+        return s;
+      }
+
+      function setActiveSem(sem) {
+        try { sessionStorage.setItem('ggn:sem', sem); } catch (e) {}
+      }
+
+      function getSemSubjects(sem) {
+        const raw = lsGet('sem:' + sem, '');
+        if (!raw) return DEFAULT_SUBJECTS.map((name) => ({ name, score: '', grade: '' }));
+        try {
+          const arr = JSON.parse(raw);
+          if (Array.isArray(arr) && arr.length) return arr;
+        } catch (e) {}
+        return DEFAULT_SUBJECTS.map((name) => ({ name, score: '', grade: '' }));
+      }
+
+      const saveSemSubjects = (sem, list) => lsSet('sem:' + sem, JSON.stringify(list));
+
+      function getNum(key, fb, min, max) {
+        const raw = lsGet(key, '');
+        if (raw === '') return fb;
+        const n = Number(raw);
+        return Number.isFinite(n) ? clamp(Math.round(n), min, max) : fb;
+      }
+
+      function scoreToGrade(val) {
+        if (val === '' || val === null || val === undefined) return '';
+        const v = Number(val);
+        if (!Number.isFinite(v)) return '';
+        if (v >= 90) return 'A';
+        if (v >= 80) return 'B';
+        if (v >= 70) return 'C';
+        if (v >= 60) return 'D';
+        return 'E';
+      }
+
+      function calcSemester(rule, sem) {
+        const cfg = RULES[rule].sems[sem];
+        if (!cfg) return { score: null, count: 0, max: 0 };
+        let sumG = 0, sumS = 0, count = 0;
+        for (const r of getSemSubjects(sem)) {
+          const rawS = String(r.score ?? '').trim();
+          if (rawS === '') continue;
+          const s = Number(rawS);
+          if (!Number.isFinite(s) || s < 0 || s > 100) continue;
+          const g = GRADE_PT[r.grade] ? r.grade : scoreToGrade(s);
+          sumG += GRADE_PT[g];
+          sumS += s;
+          count++;
+        }
+        if (count === 0) return { score: null, count: 0, max: cfg.max };
+        const score = round3(cfg.base + (sumG / count) * cfg.gMul + (sumS / count) * cfg.sMul);
+        return { score: Math.min(cfg.max, score), count, max: cfg.max };
+      }
+
+      function calcPE() {
+        const a = getNum('pe:A', 0, 0, 40);
+        const b = getNum('pe:B', 0, 0, 40);
+        const c = getNum('pe:C', 0, 0, 40);
+        const total = a + b + c;
+        if (total === 0) return { a, b, c, total: 0, score: 30, empty: true };
+        return { a, b, c, total, score: Math.min(30, round3(10 + 20 * (3 * a + 2 * b + c) / (3 * total))), empty: false };
+      }
+
+      function calcAttendance() {
+        const g1 = getNum('att:g1', 0, 0, 20);
+        const g2 = getNum('att:g2', 0, 0, 20);
+        const g3 = getNum('att:g3', 0, 0, 20);
+        const s1 = round3(ATT_MAX.g1 * ATT_RATIO[Math.min(g1, 6)]);
+        const s2 = round3(ATT_MAX.g2 * ATT_RATIO[Math.min(g2, 6)]);
+        const s3 = round3(ATT_MAX.g3 * ATT_RATIO[Math.min(g3, 6)]);
+        return { g1, g2, g3, s1, s2, s3, score: round3(s1 + s2 + s3) };
+      }
+
+      function calcVolunteer() {
+        const hrs = getNum('vol:hrs', 15, 0, 20);
+        const score = hrs >= 15 ? 20 : (hrs <= 7 ? 12 : 12 + (hrs - 7));
+        return { hrs, score };
+      }
+
+      function calcActivity() {
+        const awards = getNum('act:awards', 0, 0, 6);
+        const leaderMonths = getNum('act:leader', 0, 0, 32);
+        const bonus = Math.min(2, round3(awards * 0.5 + leaderMonths * 0.1));
+        return { awards, leaderMonths, bonus, score: round3(8 + bonus) };
+      }
+
+      function calcAll() {
+        const rule = getRule();
+        const sems = getSemList(rule);
+        const semResults = {};
+        let genScore = 0, filledCount = 0;
+        for (const s of sems) {
+          const r = calcSemester(rule, s);
+          semResults[s] = r;
+          if (r.score !== null) { genScore += r.score; filledCount++; }
+        }
+        genScore = round3(genScore);
+        const pe = calcPE();
+        const att = calcAttendance();
+        const vol = calcVolunteer();
+        const act = calcActivity();
+        const acadScore = round3(genScore + pe.score);
+        const total = round3(acadScore + att.score + vol.score + act.score);
+        return { rule, sems, semResults, filledCount, genScore, pe, att, vol, act, acadScore, total };
+      }
+
+      const $ = (id) => document.getElementById(id);
+      let toastTimer = 0;
+      function showToast(msg) {
+        const el = $('toast');
+        el.textContent = msg;
+        el.classList.add('on');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('on'), 1700);
+      }
+
+      function setTab(name) {
+        document.querySelectorAll('.tab-btn').forEach((b) => {
+          const on = b.dataset.tab === name;
+          b.classList.toggle('on', on);
+          b.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+        document.querySelectorAll('.panel').forEach((p) => {
+          p.classList.toggle('on', p.id === 'panel-' + name);
+        });
+        try { sessionStorage.setItem('ggn:tab', name); } catch (e) {}
+      }
+
+      function renderHero(res) {
+        document.querySelectorAll('.seg-btn').forEach((b) => {
+          b.classList.toggle('on', b.dataset.rule === res.rule);
+        });
+        $('totalScore').textContent = fmt3(res.total);
+        const pct = clamp(res.total / 200, 0, 1);
+        $('ringFg').style.strokeDashoffset = String(RING_C * (1 - pct));
+        $('ringPct').textContent = Math.round(pct * 100) + '%';
+
+        const missing = res.sems.length - res.filledCount;
+        if (res.filledCount === 0) {
+          $('heroSub').textContent = `반영 학기 ${res.sems.length}개 미입력`;
+        } else if (missing > 0) {
+          $('heroSub').textContent = `학기 ${res.filledCount}/${res.sems.length} 입력 · 미입력 ${missing}개`;
+        } else {
+          const gap = round3(200 - res.total);
+          $('heroSub').textContent = gap <= 0 ? '200점 만점' : `만점까지 ${fmt3(gap)}점`;
+        }
+
+        $('hbAcad').textContent = res.acadScore.toFixed(1);
+        $('hbAtt').textContent = res.att.score.toFixed(1);
+        $('hbVol').textContent = String(res.vol.score);
+        $('hbAct').textContent = res.act.score.toFixed(1);
+      }
+
+      function renderSemStrip(res) {
+        const active = getActiveSem();
+        const strip = $('semStrip');
+        strip.innerHTML = '';
+        for (const sem of res.sems) {
+          const cfg = RULES[res.rule].sems[sem];
+          const sr = res.semResults[sem];
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'sem-btn' + (sem === active ? ' on' : '');
+          btn.dataset.sem = sem;
+          const strong = document.createElement('strong');
+          strong.textContent = cfg.name;
+          const sub = document.createElement('span');
+          sub.textContent = sr.score !== null ? fmt3(sr.score) : `${cfg.max}점`;
+          btn.append(strong, sub);
+          btn.addEventListener('click', () => { setActiveSem(sem); renderAll(); });
+          strip.appendChild(btn);
+        }
+      }
+
+      function renderSubjects(res) {
+        const sem = getActiveSem();
+        const cfg = RULES[res.rule].sems[sem];
+        const sr = res.semResults[sem];
+        $('genTotalStat').innerHTML = `${fmt3(res.genScore)} <span>/ 120</span>`;
+        $('semScoreVal').textContent = sr.score !== null ? fmt3(sr.score) + '점' : '미입력';
+        $('semScoreMax').textContent = ` / ${cfg.max}점`;
+        $('semCountInfo').textContent = `${sr.count}과목 반영`;
+
+        const list = getSemSubjects(sem);
+        const box = $('subjList');
+        box.innerHTML = '';
+
+        list.forEach((subj, idx) => {
+          const row = document.createElement('div');
+          row.className = 'subj-row';
+
+          const nameWrap = document.createElement('div');
+          nameWrap.className = 'subj-name-wrap';
+          const nameEl = document.createElement('span');
+          nameEl.className = 'subj-name';
+          nameEl.textContent = subj.name;
+          nameWrap.appendChild(nameEl);
+
+          if (list.length > 1) {
+            const del = document.createElement('button');
+            del.type = 'button';
+            del.className = 'del-btn';
+            del.setAttribute('aria-label', subj.name + ' 삭제');
+            del.innerHTML = '<svg class="glyph" style="width:14px;height:14px" aria-hidden="true"><use href="#glyph-x"></use></svg>';
+            del.addEventListener('click', () => {
+              const cur = getSemSubjects(sem);
+              cur.splice(idx, 1);
+              saveSemSubjects(sem, cur);
+              renderAll();
+            });
+            nameWrap.appendChild(del);
+          }
+
+          const input = document.createElement('input');
+          input.type = 'text';
+          input.inputMode = 'numeric';
+          input.className = 'score-in';
+          input.placeholder = '점수';
+          input.maxLength = 3;
+          input.value = subj.score === '' ? '' : String(subj.score);
+          input.setAttribute('aria-label', `${sem} ${subj.name} 원점수`);
+
+          const grades = document.createElement('div');
+          grades.className = 'grades';
+          const gradeBtns = {};
+
+          GRADES.forEach((g) => {
+            const gb = document.createElement('button');
+            gb.type = 'button';
+            gb.className = 'g-btn' + (subj.grade === g ? ' on' : '');
+            gb.textContent = g;
+            gb.setAttribute('aria-label', `${subj.name} ${g}`);
+            gb.addEventListener('click', () => {
+              const cur = getSemSubjects(sem);
+              cur[idx].grade = g;
+              if (cur[idx].score === '') {
+                cur[idx].score = { A: '95', B: '85', C: '75', D: '65', E: '50' }[g];
+              }
+              saveSemSubjects(sem, cur);
+              renderAll();
+            });
+            gradeBtns[g] = gb;
+            grades.appendChild(gb);
+          });
+
+          input.addEventListener('input', () => {
+            let val = input.value.replace(/[^0-9]/g, '').slice(0, 3);
+            if (val !== '' && Number(val) > 100) val = '100';
+            if (val !== input.value) input.value = val;
+            const cur = getSemSubjects(sem);
+            cur[idx].score = val;
+            const autoG = scoreToGrade(val);
+            cur[idx].grade = autoG;
+            saveSemSubjects(sem, cur);
+            GRADES.forEach((g) => gradeBtns[g].classList.toggle('on', autoG === g));
+            const nextRes = calcAll();
+            renderHero(nextRes);
+            renderSemStrip(nextRes);
+            renderSummary(nextRes);
+            const curSem = nextRes.semResults[sem];
+            $('genTotalStat').innerHTML = `${fmt3(nextRes.genScore)} <span>/ 120</span>`;
+            $('semScoreVal').textContent = curSem.score !== null ? fmt3(curSem.score) + '점' : '미입력';
+            $('semCountInfo').textContent = `${curSem.count}과목 반영`;
+          });
+
+          row.append(nameWrap, input, grades);
+          box.appendChild(row);
+        });
+      }
+
+      function renderPESteppers(res) {
+        const pe = res.pe;
+        $('peTotalStat').innerHTML = pe.empty
+          ? `30.000 <span>/ 30 (기본)</span>`
+          : `${fmt3(pe.score)} <span>/ 30 (${pe.total}과목)</span>`;
+        const box = $('peSteppers');
+        box.innerHTML = '';
+        [
+          { key: 'pe:A', label: 'A', sub: '우수', val: pe.a },
+          { key: 'pe:B', label: 'B', sub: '보통', val: pe.b },
+          { key: 'pe:C', label: 'C', sub: '기본', val: pe.c }
+        ].forEach((d) => {
+          const row = document.createElement('div');
+          row.className = 'step-row';
+          row.innerHTML = `
+            <div class="step-info">
+              <div class="step-label">성취도 ${d.label}</div>
+              <div class="step-sub">${d.sub}</div>
+            </div>
+            <div class="stepper">
+              <button type="button" class="step-btn" data-dir="-1" aria-label="${d.label} 빼기">−</button>
+              <span class="step-val">${d.val}</span>
+              <button type="button" class="step-btn" data-dir="1" aria-label="${d.label} 더하기">+</button>
+            </div>
+          `;
+          row.querySelectorAll('.step-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              lsSet(d.key, clamp(getNum(d.key, 0, 0, 40) + Number(btn.dataset.dir), 0, 40));
+              renderAll();
+            });
+          });
+          box.appendChild(row);
+        });
+      }
+
+      function renderNonAcad(res) {
+        $('attStat').innerHTML = `${res.att.score.toFixed(1)} <span>/ 20</span>`;
+        const attBox = $('attSteppers');
+        attBox.innerHTML = '';
+        [
+          { key: 'att:g1', label: '1학년', max: 6, val: res.att.g1, score: res.att.s1 },
+          { key: 'att:g2', label: '2학년', max: 7, val: res.att.g2, score: res.att.s2 },
+          { key: 'att:g3', label: '3학년', max: 7, val: res.att.g3, score: res.att.s3 }
+        ].forEach((d) => {
+          const row = document.createElement('div');
+          row.className = 'step-row';
+          row.innerHTML = `
+            <div class="step-info">
+              <div class="step-label">${d.label}</div>
+              <div class="step-sub">${d.score.toFixed(1)} / ${d.max}점</div>
+            </div>
+            <div class="stepper">
+              <button type="button" class="step-btn" data-dir="-1" aria-label="${d.label} 결석 빼기">−</button>
+              <span class="step-val">${d.val}일</span>
+              <button type="button" class="step-btn" data-dir="1" aria-label="${d.label} 결석 더하기">+</button>
+            </div>
+          `;
+          row.querySelectorAll('.step-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              lsSet(d.key, clamp(getNum(d.key, 0, 0, 20) + Number(btn.dataset.dir), 0, 20));
+              renderAll();
+            });
+          });
+          attBox.appendChild(row);
+        });
+
+        $('volStat').innerHTML = `${res.vol.score} <span>/ 20</span>`;
+        $('volVal').textContent = res.vol.hrs >= 20 ? '20h+' : res.vol.hrs + '시간';
+        $('volSlider').value = String(res.vol.hrs);
+        const badge = $('volBadge');
+        if (res.vol.hrs >= 15) {
+          badge.className = 'pill-status ok';
+          badge.textContent = '15시간 이상 만점';
+        } else {
+          badge.className = 'pill-status warn';
+          badge.textContent = `${15 - res.vol.hrs}시간 더 채우면 만점`;
+        }
+
+        $('actStat').innerHTML = `${res.act.score.toFixed(1)} <span>/ 10</span>`;
+        const actBox = $('actSteppers');
+        actBox.innerHTML = '';
+        [
+          { key: 'act:awards', label: '교내 수상', sub: '학기당 1개 · 개당 0.5점', unit: '개', max: 6, val: res.act.awards },
+          { key: 'act:leader', label: '임원 활동', sub: '월 0.1점 (15일 이상 1개월)', unit: '개월', max: 32, val: res.act.leaderMonths }
+        ].forEach((d) => {
+          const row = document.createElement('div');
+          row.className = 'step-row';
+          row.innerHTML = `
+            <div class="step-info">
+              <div class="step-label">${d.label}</div>
+              <div class="step-sub">${d.sub}</div>
+            </div>
+            <div class="stepper">
+              <button type="button" class="step-btn" data-dir="-1" aria-label="${d.label} 빼기">−</button>
+              <span class="step-val">${d.val}${d.unit}</span>
+              <button type="button" class="step-btn" data-dir="1" aria-label="${d.label} 더하기">+</button>
+            </div>
+          `;
+          row.querySelectorAll('.step-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              lsSet(d.key, clamp(getNum(d.key, 0, 0, d.max) + Number(btn.dataset.dir), 0, d.max));
+              renderAll();
+            });
+          });
+          actBox.appendChild(row);
+        });
+      }
+
+      function renderSummary(res) {
+        $('sumRuleLabel').textContent = RULES[res.rule].label;
+        const list = $('sumList');
+        list.innerHTML = '';
+
+        const addRow = (name, tag, scoreText, maxText, isTotal) => {
+          const div = document.createElement('div');
+          div.className = 'sum-row' + (isTotal ? ' total' : '');
+          div.innerHTML = `
+            <div class="sum-name"><span>${name}</span>${tag ? `<span class="sum-tag">${tag}</span>` : ''}</div>
+            <div class="sum-score">${scoreText}<span> / ${maxText}</span></div>
+          `;
+          list.appendChild(div);
+        };
+
+        res.sems.forEach((sem) => {
+          const cfg = RULES[res.rule].sems[sem];
+          const sr = res.semResults[sem];
+          addRow(
+            `${cfg.name} 일반교과`,
+            sr.count ? `${sr.count}과목` : '미입력',
+            sr.score !== null ? fmt3(sr.score) : '-',
+            `${cfg.max}`
+          );
+        });
+
+        addRow('체육·예술', res.pe.empty ? '기본' : `A${res.pe.a} B${res.pe.b} C${res.pe.c}`, fmt3(res.pe.score), '30');
+        addRow('출결', `미인정 ${res.att.g1 + res.att.g2 + res.att.g3}일`, res.att.score.toFixed(1), '20');
+        addRow('봉사활동', `${res.vol.hrs}시간`, String(res.vol.score), '20');
+        addRow('학교활동', `가점 +${res.act.bonus.toFixed(1)}`, res.act.score.toFixed(1), '10');
+        addRow('총점', '', fmt3(res.total), '200', true);
+
+        const tieList = $('tieList');
+        tieList.innerHTML = '';
+        RULES[res.rule].tie.forEach((t) => {
+          const li = document.createElement('li');
+          li.textContent = t;
+          tieList.appendChild(li);
+        });
+      }
+
+      function renderAll() {
+        const res = calcAll();
+        renderHero(res);
+        renderSemStrip(res);
+        renderSubjects(res);
+        renderPESteppers(res);
+        renderNonAcad(res);
+        renderSummary(res);
+      }
+
+      document.querySelectorAll('.seg-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          lsSet('rule', btn.dataset.rule);
+          renderAll();
+          showToast(RULES[btn.dataset.rule].label + ' 적용');
+        });
+      });
+
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => setTab(btn.dataset.tab));
+      });
+
+      $('addSubjBtn').addEventListener('click', () => {
+        const inp = $('newSubjInput');
+        const name = inp.value.trim();
+        if (!name) return;
+        const sem = getActiveSem();
+        const cur = getSemSubjects(sem);
+        cur.push({ name, score: '', grade: '' });
+        saveSemSubjects(sem, cur);
+        inp.value = '';
+        renderAll();
+        showToast(name + ' 추가');
+      });
+
+      $('newSubjInput').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') { e.preventDefault(); $('addSubjBtn').click(); }
+      });
+
+      $('fill90Btn').addEventListener('click', () => {
+        const sem = getActiveSem();
+        const cur = getSemSubjects(sem);
+        let changed = 0;
+        cur.forEach((r) => {
+          if (String(r.score ?? '').trim() === '') { r.score = '90'; r.grade = 'A'; changed++; }
+        });
+        if (!changed) { showToast('빈 칸이 없어요'); return; }
+        saveSemSubjects(sem, cur);
+        renderAll();
+        showToast(`${changed}과목 90점/A 입력`);
+      });
+
+      $('copyPrevSemBtn').addEventListener('click', () => {
+        const res = calcAll();
+        const sem = getActiveSem();
+        const idx = res.sems.indexOf(sem);
+        if (idx <= 0) { showToast('이전 학기가 없어요'); return; }
+        const prev = res.sems[idx - 1];
+        saveSemSubjects(sem, getSemSubjects(prev).map((r) => ({ name: r.name, score: r.score, grade: r.grade })));
+        renderAll();
+        showToast(`${prev} 성적 복사`);
+      });
+
+      document.querySelectorAll('[data-vol]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          lsSet('vol:hrs', clamp(getNum('vol:hrs', 15, 0, 20) + Number(btn.dataset.vol), 0, 20));
+          renderAll();
+        });
+      });
+
+      $('volSlider').addEventListener('input', (e) => {
+        lsSet('vol:hrs', clamp(Number(e.target.value), 0, 20));
+        renderAll();
+      });
+
+      $('tieToggleBtn').addEventListener('click', () => {
+        const body = $('tieBody');
+        const open = !body.classList.contains('on');
+        body.classList.toggle('on', open);
+        $('tieToggleBtn').setAttribute('aria-expanded', open ? 'true' : 'false');
+        $('tieChevron').style.transform = open ? 'rotate(180deg)' : '';
+      });
+
+      $('copySumBtn').addEventListener('click', () => {
+        const res = calcAll();
+        const text = [
+          `경기 중학교 내신 (${RULES[res.rule].label})`,
+          `총점 ${fmt3(res.total)} / 200`,
+          `일반교과 ${fmt3(res.genScore)} / 120`,
+          ...res.sems.map((s) => `· ${s}: ${res.semResults[s].score !== null ? fmt3(res.semResults[s].score) : '미입력'} / ${RULES[res.rule].sems[s].max}`),
+          `체육·예술 ${fmt3(res.pe.score)} / 30`,
+          `출결 ${res.att.score.toFixed(1)} / 20`,
+          `봉사 ${res.vol.score} / 20 (${res.vol.hrs}시간)`,
+          `학교활동 ${res.act.score.toFixed(1)} / 10`
+        ].join('\n');
+        const box = $('shareBox');
+        const ta = $('shareText');
+        ta.value = text;
+        box.style.display = 'flex';
+        try {
+          ta.focus();
+          ta.select();
+          ta.setSelectionRange(0, text.length);
+          const ok = document.execCommand && document.execCommand('copy');
+          showToast(ok ? '복사됐어요' : '길게 눌러 복사하세요');
+        } catch (e) {
+          showToast('길게 눌러 복사하세요');
+        }
+      });
+
+      $('resetAskBtn').addEventListener('click', () => $('resetConfirm').classList.add('on'));
+      $('resetCancelBtn').addEventListener('click', () => $('resetConfirm').classList.remove('on'));
+      $('resetYesBtn').addEventListener('click', () => {
+        ['rule', 'pe:A', 'pe:B', 'pe:C', 'att:g1', 'att:g2', 'att:g3', 'vol:hrs', 'act:awards', 'act:leader'].forEach(lsDel);
+        ALL_SEMS.forEach((s) => lsDel('sem:' + s));
+        $('resetConfirm').classList.remove('on');
+        renderAll();
+        showToast('초기화했어요');
+      });
+
+      try {
+        const savedTab = sessionStorage.getItem('ggn:tab');
+        if (savedTab && ['grades', 'nonacad', 'summary'].includes(savedTab)) setTab(savedTab);
+      } catch (e) {}
+
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
